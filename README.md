@@ -21,7 +21,7 @@ Then open http://localhost:8000. Everything the game needs is in this folder, so
 - Shell-stripped trees: EZ-Tree by Daniel Greenheck (MIT). The living trees, uniforms, weapons and vehicles were made for the game
 - Rocks: Terrain3D demo project (MIT)
 - Sound: Free Firearm Sound Library (CC0), Restrained Freedom by sakkaku (CC BY 4.0), CC0 recordings from OpenGameArt
-- Spoken lines in battle: computer voices made with ElevenLabs (elevenlabs.io), free plan, so not for commercial use
-- Briefings: computer voice made with Kokoro (Apache 2.0)
+- Spoken lines in battle and the opening briefing: computer voices made with [ElevenLabs](https://elevenlabs.io), free plan, so not for commercial use
+- The other briefings: computer voice made with Kokoro (Apache 2.0)
 - Rendering: three.js (MIT)
 - Lettering: Saira and Saira Extra Condensed (SIL Open Font License)
