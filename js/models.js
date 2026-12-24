@@ -24,7 +24,23 @@ let tubeG; export function knee() { tubeG ||= merge([limb([0, .05, 0], [0, .42, 
 export const mills = () => G.mills;
 export const soldier = (kit, gun, low, seed, rank) => man(kit, gun, low, seed, rank);
 export const pose = animate;
-export function leeTank() { const g = new T.Group(), P = G.tankParts, M = std('tank'), h = new T.Mesh(P.hull, M), gun = new T.Mesh(P.gun, M), tur = new T.Mesh(P.tur, M); gun.position.set(-.78, 1.5, 2.12); tur.position.set(.42, 2.08, .12); g.add(h, gun, tur); g.traverse(o => { o.castShadow = o.receiveShadow = true }); return { g, gun, tur } }
+/* The Lee. Wheels turn, and the track is separate links laid round them, 74 a side */
+const LW = { rw: [1.79, 1.05, .37, -.37, -1.05, -1.79], ret: [1.24, -.18, -1.6] }; let run;
+function leeRun() {
+  if (run) return run; const a = (cz, cy, R, f, t, n = 14) => [...Array(n + 1)].map((_, i) => [cz + Math.cos(f + (t - f) * i / n) * R, cy + Math.sin(f + (t - f) * i / n) * R]), P = [[-2, .9]]; for (let i = 0; i <= 26; i++) { const z = -1.7 + i / 26 * 3.4; P.push([z, 1.0 - .03 * Math.sin((z + .18) / 1.42 * Math.PI) ** 2]) } P.push(...a(2.28, .68, .34, 1.45, -1), [1.79, .03], [.9, .03], [0, .03], [-.9, .03], [-1.79, .03], ...a(-2.28, .6, .31, -2.15, -4.55), [-2, .9]);
+  const L = [0]; for (let i = 1; i < P.length; i++) L.push(L[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); return run = { P, L, len: L[L.length - 1], n: 74 }
+}
+const l1 = new Float32Array(16);
+export function leeTank() {
+  const g = new T.Group(), P = G.lee_p, M = std('lee'), W = leeRun(), add = (n, x, y, z, to = g) => { const m = new T.Mesh(P[n], M); m.position.set(x, y, z); to.add(m); return m }, many = (n, k) => { const m = new T.InstancedMesh(P[n], M, k); m.frustumCulled = false; g.add(m); return m };
+  add('hull', 0, 0, 0); const gun = add('gun', -.8, 1.56, 1.55), tur = add('tur', .42, 2.12, .1), rw = many('rw', 12), ret = many('ret', 6), link = many('link', W.n * 2), end = [[1, 'spk', .68, 2.28], [-1, 'spk', .68, 2.28], [1, 'idl', .6, -2.28], [-1, 'idl', .6, -2.28]].map(([s, n, y, z]) => { const m = add(n, s * 1.16, y, z); m.sd = s > 0 ? 0 : 1; m.R = n === 'spk' ? .34 : .31; return m });
+  gun.rest = 1.55; g.traverse(o => { o.castShadow = o.receiveShadow = true }); const go = [0, 0], put = (m, i, x, y, z, r) => { const c = Math.cos(r), s = Math.sin(r), e = l1; e.fill(0); e[0] = 1; e[5] = c; e[6] = s; e[9] = -s; e[10] = c; e[12] = x; e[13] = y; e[14] = z; e[15] = 1; m.instanceMatrix.array.set(e, i * 16) };
+  const roll = (a, b) => { // how far each side has run, in metres: left, right
+    go[0] += a; go[1] += b; for (const q of [0, 1]) { const x = q ? -1.16 : 1.16, d0 = go[q]; LW.rw.forEach((z, i) => put(rw, q * 6 + i, x, .305, z, d0 / .254)); LW.ret.forEach((z, i) => put(ret, q * 3 + i, x, .88, z, -d0 / .09)); let i = 1; const off = ((d0 % W.len) + W.len) % W.len / W.len * W.n, fr = off - Math.floor(off);
+      for (let k = 0; k < W.n; k++) { const d = (k + fr) / W.n * W.len; while (W.L[i] < d && i < W.L.length - 1) i++; const A = W.P[i - 1], B = W.P[i], u = (d - W.L[i - 1]) / (W.L[i] - W.L[i - 1] || 1), C = W.P[Math.min(i + 1, W.P.length - 1)], tz = (B[0] - A[0]) * (1 - u * .5) + (C[0] - B[0]) * u * .5, ty = (B[1] - A[1]) * (1 - u * .5) + (C[1] - B[1]) * u * .5, l = Math.hypot(tz, ty) || 1, Z = tz / l, Y = ty / l, e = l1; e.fill(0); e[0] = Z * 0 + 1; e[5] = -Z; e[6] = Y; e[9] = Y; e[10] = Z; e[0] = -1; e[12] = x; e[13] = A[1] + (B[1] - A[1]) * u; e[14] = A[0] + (B[0] - A[0]) * u; e[15] = 1; link.instanceMatrix.array.set(e, (q * W.n + k) * 16) } }
+    for (const m of end) m.rotation.x = go[m.sd] / m.R; rw.instanceMatrix.needsUpdate = ret.instanceMatrix.needsUpdate = link.instanceMatrix.needsUpdate = true
+  }; roll(0, 0); return { g, gun, tur, roll }
+}
 export function plane(kind) {
   const dak = kind === 'dakota', C = dak ? 0x4a4e38 : 0x5c6244, U = 0x8d9a9c, a = dak ? [limb([0, 0, -9], [0, 0, 6.5], 1.0, 1.25, C, 12), limb([0, .3, 6], [0, -.1, 9], 1.15, .6, C, 12), box(29, .3, 3.3, 0, -.6, 1.5, C), box(28, .1, 3, 0, -.78, 1.5, U), box(8, .16, 1.8, 0, .5, -9, C), box(.2, 3.2, 2.2, 0, 1.9, -9.2, C, -.25), limb([-3.2, -.5, .5], [-3.2, -.4, 4.2], .75, .8, C, 10), limb([3.2, -.5, .5], [3.2, -.4, 4.2], .75, .8, C, 10), box(1.4, .5, .6, 0, 1, 7, 0x1c2530, .5)] : [limb([0, 0, -4.6], [0, .1, 3.6], .45, .68, C, 10), box(12, .16, 2.1, 0, -.35, 1, C), box(11.6, .06, 1.9, 0, -.46, 1, U), box(3.8, .1, 1.1, 0, .2, -4.4, C), box(.12, 1.5, 1.2, 0, .8, -4.5, C, -.2), ball(.5, 0, .6, .3, 0x26323a, .7, .7, 1.7)];
   for (const s of [-1, 1]) a.push(post(dak ? 1.1 : .75, dak ? 1.1 : .75, .02, s * (dak ? 11 : 4.4), dak ? -.43 : -.25, 1, 0x3b5a8a, 16), post(dak ? .5 : .3, dak ? .5 : .3, .03, s * (dak ? 11 : 4.4), dak ? -.42 : -.24, 1, 0xd8dcdc, 12));

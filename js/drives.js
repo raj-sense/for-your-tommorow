@@ -7,7 +7,7 @@ import { KARONG, JOTSOMA, BRIDGE } from './roads.js';
 const upSide = q => Math.sign(q.ux * q.tz - q.uz * q.tx) || 1; // +1 when the hill rises on the left
 /* Whitewashed edge stones, telegraph poles and mileposts along a hill road */
 function dress(w, rd, o = {}) {
-  const st = [], o3 = new T.Object3D(), g = new T.IcosahedronGeometry(.2, 1), wm = new T.MeshStandardMaterial({ color: 0xb9b3a2, roughness: .95 }); { const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const k = .82 + fbm(p.getX(i) * 9 + 5, p.getZ(i) * 9 + p.getY(i) * 7, 2) * .36; p.setXYZ(i, p.getX(i) * k, p.getY(i) * k * 1.25, p.getZ(i) * k * .8) } g.computeVertexNormals() }
+  const st = [], o3 = new T.Object3D(), g = new T.SphereGeometry(.2, 18, 13), wm = new T.MeshStandardMaterial({ color: 0xb9b3a2, roughness: .95 }); { const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const k = .82 + fbm(p.getX(i) * 9 + 5, p.getZ(i) * 9 + p.getY(i) * 7, 2) * .36; p.setXYZ(i, p.getX(i) * k, p.getY(i) * k * 1.25, p.getZ(i) * k * .8) } g.computeVertexNormals() }
   for (let s = 6; s < rd.len - 4; s += 7) { if (o.skip?.(s)) continue; const q = rd.near(...rd.pt(s)).q, k = -upSide(q), [x, z] = rd.pt(s, k * (rd.W + .35 + rand(.25))); st.push([x, w.H(x, z) + .08, z]) }
   const im = new T.InstancedMesh(g, wm, st.length), c = new T.Color(); st.forEach((p, i) => { o3.position.set(...p); o3.rotation.set(rand(-.2, .2), rand(6), rand(-.2, .2)); o3.scale.setScalar(rand(.8, 1.35)); o3.updateMatrix(); im.setMatrixAt(i, o3.matrix); im.setColorAt(i, c.setScalar(rand(.55, 1.05))) }); im.castShadow = im.receiveShadow = true; im.frustumCulled = false; w.scene.add(im);
   let pv = null, L = [], sec = 0; const flush = () => { if (L.length) w.add(merge(L), 0, 0, 0); L = [] };

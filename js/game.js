@@ -278,7 +278,7 @@ export class Game {
     for (const b of this.bunkers) if (!b.live) b.keep = true; this.resupply(true); this.t = 0; this.ot = 0; const s = this.steps[this.step], old = this.bunkers.slice(); if (s.cpStart) s.cpStart(); else if (old.some(b => b.live) && this.step === 0) { /* bunkers and garrisons from the first step are still in place */ } else s.start(); $('obj').textContent = s.obj; this.guns = Math.max(this.guns, this.M.guns || 0); this.air = Math.max(this.air, this.M.air || 0); this.ui()
   }
   win() { this.over = true; for (const m of this.squad) if (m.state === 'down') { m.rec.state = 'ok'; m.rec.hurt = true } this.done({ win: true }) }
-  dispose() { this.offer(null); document.body.classList.remove('driving', 'flying'); $('drive').hidden = true; this.clock(null); if (this.me) this.scene.add(this.me.root); snd.quiet(); this.scene.traverse(o => { if (o.isSkinnedMesh) o.skeleton.dispose(); if (!SHARED.has(o.geometry)) o.geometry?.dispose(); if (o.isInstancedMesh) o.dispose() });  $('marks').textContent = '' }
+  dispose() { this.offer(null); document.body.classList.remove('driving', 'flying', 'sight', 'lee'); $('drive').hidden = $('big').hidden = true; this.clock(null); if (this.me) this.scene.add(this.me.root); snd.quiet(); this.scene.traverse(o => { if (o.isSkinnedMesh) o.skeleton.dispose(); if (!SHARED.has(o.geometry)) o.geometry?.dispose(); if (o.isInstancedMesh) o.dispose() });  $('marks').textContent = '' }
 }
 Object.assign(Game.prototype, driving, armour, air, picking, lee);
 export const short = n => { const w = n.split(' '); return w.length > 2 && w[0] !== '' ? w[1] : w[w.length - 1] };
