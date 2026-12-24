@@ -23,7 +23,7 @@ export const drives = H => {
   const { greens, veh, ASSAM, DORSET, H1, EN } = H, K = KARONG, J = JOTSOMA, B = BRIDGE, bq = K.at(B.s);
   const skyWet = { top: 0x5d7688, fog: 0xaab6b6, glow: 0xffe2b0, cloud: 0xc3c6c2, cover: .8, sun: [-.55, .42, .5], sunC: 0xffe6c0, sunI: 1.95, amb: 0xb2c2cc, ambI: 1.75, dens: .0052, lit: .95, env: 1, ex: 2.55, haze: 0x9fb0b6, mist: .013, shaft: 1.2, mbase: 9 };
   const skyDry = { top: 0x587e9c, fog: 0xc4bfae, glow: 0xffd79a, cloud: 0xf2ebdc, cover: .45, sun: [.5, .72, -.3], sunC: 0xffe6bc, sunI: 3.9, amb: 0xb8c8d4, ambI: 2.3, env: 1.15, dens: .0046, lit: 1, ex: 2.6, haze: 0xb5b5a8, mist: .012, shaft: 1.4, mbase: 30 };
-  const karong = roadDef(K, { seed: 44, wet: true, pal: { ...greens, grass: 0x4a6a2b, grass2: 0x6b8038, mud: 0x735a42, leaf: 0x37592a, far: 0x2f5058, lt: 0x86986e, gl: 0x4f5d3e }, dry: .12, fern: .26, gap: [B.s - 14, B.s + 14], sky: skyWet, mtn: { amp: 300 }, plumes: [K.pt(610, 14), [-20, -178]],
+  const karong = roadDef(K, { seed: 44, wet: true, sp: 'aabbcdd', pal: { ...greens, grass: 0x4a6a2b, grass2: 0x6b8038, mud: 0x735a42, leaf: 0x37592a, far: 0x2f5058, lt: 0x86986e, gl: 0x4f5d3e }, dry: .12, fern: .26, gap: [B.s - 14, B.s + 14], sky: skyWet, mtn: { amp: 300 }, plumes: [K.pt(610, 14), [-20, -178]],
     decks: () => [{ x: bq.x, z: bq.z, s: bq.tx, c: bq.tz, hl: 15.2, hw: 2.75, y: bq.y }],
     props: w => {
       dress(w, K, { skip: s => Math.abs(s - B.s) < 20, miles: [[70, '84'], [420, '86'], [760, '88'], [1180, '91']] });
@@ -35,7 +35,7 @@ export const drives = H => {
       const at = (n, s, l, r = 0, roll = 0) => { const q = K.at(s), [x, z] = K.pt(s, l); veh(w, n, x, z, q.yaw + r, roll) }, side = s => upSide(K.near(...K.pt(s)).q); at('truck', 214, side(214) * 3.4, .5, .1); at('truck', 700, side(700) * 3.6, 2.6, -.1); at('truck', 1090, -side(1090) * 3.7, .3, .12); for (const s of [150, 520, 980, 1130]) { const [x, z] = K.pt(s, side(s) * rand(4.4, 5.6)); w.add(AS.crate, x, w.H(x, z), z, rand(3), std('crate')) }
       for (const [s, l] of [[1010, 11], [1026, 17], [1002, 22]]) { const [x, z] = K.pt(s, side(s) * l); w.hut(x, z, rand(3), s === 1026) }
     } });
-  const jots = roadDef(J, { seed: 52, pal: { ...greens, grass: 0x5c6434, grass2: 0x82793f, mud: 0x806349, leaf: 0x47602d, far: 0x3f5a68, blade2: 0xa49456 }, dry: .55, sky: skyDry, mtn: { amp: 280 }, plumes: [J.pt(18, -26), J.pt(4, 30), [190, -190]],
+  const jots = roadDef(J, { seed: 52, sp: 'aabbcd', pal: { ...greens, grass: 0x5c6434, grass2: 0x82793f, mud: 0x806349, leaf: 0x47602d, far: 0x3f5a68, blade2: 0xa49456 }, dry: .55, sky: skyDry, mtn: { amp: 280 }, plumes: [J.pt(18, -26), J.pt(4, 30), [190, -190]],
     props: w => {
       dress(w, J, { broken: .25, miles: [[150, '45'], [520, '44']] }); const side = s => upSide(J.near(...J.pt(s)).q), P = (s, l) => J.pt(s, side(s) * l), ry = s => J.at(s).yaw;
       // below Garrison Hill: burnt huts, walls, sandbags

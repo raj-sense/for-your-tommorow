@@ -1,4 +1,4 @@
-import { G, std, man, animate, armsTex, X, split } from './assets.js';
+import { G, std, man, animate, armsTex, X, split, cloth } from './assets.js';
 // Everything built from primitives: weapons, soldiers, tank, bunkers, aircraft, crates.
 import { T, box, tube, post, ball, limb, lathe, merge, piece, rand } from './core.js';
 const WOOD = 0x6b462b, STEEL = 0x3c4046;
@@ -12,7 +12,7 @@ const PARTS = {
   webley: { barrel: c => c.z > .015 && c.y > -.006 }
 };
 export function viewGun(kind, kit) {
-  const group = new T.Group(), am = new T.MeshStandardMaterial({ normalMap: X['body_n.jpg'], roughness: .85, color: armsTex(kit).then ? 0x2e2f22 : 0xffffff }), t = armsTex(kit), M = std(kind), P = {}; t.then ? t.then(t => { am.map = t; am.color.setHex(0xffffff); am.needsUpdate = true }) : am.map = t;
+  const group = new T.Group(), am = cloth(new T.MeshStandardMaterial({ normalMap: X['body_n.jpg'], map: X[`body_${kit}.jpg`], roughness: .85, color: armsTex(kit).then ? 0x2e2f22 : 0xffffff }), 74), t = armsTex(kit), M = std(kind), P = {}; t.then ? t.then(t => { am.map = t; am.color.setHex(0xffffff); am.needsUpdate = true }) : am.map = t;
   let body = G[kind]; for (const k in PARTS[kind]) { const [rest, part] = split(kind + '_' + k, body, PARTS[kind][k]); body = rest; const h = new T.Group(); h.add(new T.Mesh(part, M)); group.add(h); P[k] = h } group.add(new T.Mesh(body, M));
   const [right, left] = split('hands_' + (kind === 'webley' || kind === 'piat' ? 'thompson' : kind), G['arms_' + (kind === 'webley' || kind === 'piat' ? 'thompson' : kind)], c => c.x > .1); P.left = new T.Mesh(left, am); P.right = new T.Mesh(kind === 'webley' ? G.arms_webley : right, am); P.left.visible = kind !== 'webley'; if (kind === 'piat') { P.bomb = new T.Mesh(G.bomb, std('bomb')); P.bomb.position.set(0, .042, .5); group.add(P.bomb) } group.add(P.left, P.right);
   if (kind === 'enfield') { const br = new T.MeshStandardMaterial({ color: 0x9a7f48, metalness: .8, roughness: .42 }), c = P.clip = new T.Group(); for (let i = 0; i < 5; i++) { const q = new T.Mesh(new T.CylinderGeometry(.0052, .0056, .056, 8).rotateX(Math.PI / 2), br), n = new T.Mesh(new T.CylinderGeometry(.0018, .0039, .022, 8).rotateX(Math.PI / 2), br); q.position.set(0, i * .0115, .04); n.position.set(0, i * .0115, .078); c.add(q, n) } c.visible = false; group.add(c) }

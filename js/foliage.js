@@ -1,0 +1,41 @@
+// Leaves and stems: sun that shines through a leaf, shade that gathers inside a crown, and the wind.
+import { T } from './core.js';
+import { G as AS, X } from './assets.js';
+
+/* Which trees grow where: a oak, b tall forest tree, c Khasi pine, d bamboo, e banana */
+export const KIND = { a: 'bark', b: 'bark', c: 'pine', d: 'cane', e: 'stem', bush: 'bark', bush2: 'bark' };
+const face1 = s => s.replace('#include <normal_fragment_begin>', T.ShaderChunk.normal_fragment_begin.replace('normal *= faceDirection;', '').replace(/float faceDirection = [^;]+;/, 'float faceDirection = 1.0;'));
+export const through = k => T.ShaderChunk.lights_physical_pars_fragment.replace('reflectedLight.directDiffuse += irradiance * BRDF_Lambert( material.diffuseColor );', `float nl_=dot(geometryNormal,directLight.direction),bk_=saturate(-nl_*.75+.25)*.42+pow(saturate(dot(-geometryViewDir,directLight.direction)),5.)*.9;reflectedLight.directDiffuse+=directLight.color*lfA*(max(nl_*.82+.18,0.)*BRDF_Lambert(material.diffuseColor)+bk_*${k}*lfT*BRDF_Lambert(material.diffuseColor*vec3(1.55,1.5,.55)));`);
+
+export function leaves(w, tint, low) {
+  const D = { value: 1e6 }, m = new T.MeshStandardMaterial({ map: X['fol.webp'], normalMap: X['fol_n.jpg'], alphaTest: .45, alphaToCoverage: !low, side: T.DoubleSide, roughness: .58, fog: false, color: tint, envMapIntensity: .8 }); m.normalScale.set(.85, .85); m.userData.D = D;
+  m.onBeforeCompile = s => {
+    s.uniforms.t = w.wind ||= { value: 0 }; s.uniforms.lD = D;
+    s.vertexShader = 'uniform float t,lD;attribute vec4 color;varying vec4 lfV;\n' + s.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+vec3 ip=instanceMatrix[3].xyz;lfV=vec4(color.r,color.b,fract(sin(dot(ip.xz,vec2(12.9,78.2)))*437.5),color.g);float gu=.6+.4*sin(t*.37+ip.x*.05+ip.z*.03);transformed.xz+=vec2(sin(t*.9+ip.x*.4),cos(t*.8+ip.z*.4))*position.y*position.y*.0011*gu;float ph=color.b*39.+dot(position,vec3(1.3,.7,1.1));transformed+=vec3(sin(t*2.3+ph),sin(t*3.1+ph*1.7)*.7,cos(t*2.6+ph*1.3))*color.g*.045*gu;if(distance(ip.xz,cameraPosition.xz)>lD)transformed=vec3(0.,-50.,0.);`);
+    s.fragmentShader = 'varying vec4 lfV;float lfA,lfT;\n' + face1(s.fragmentShader).replace('#include <map_fragment>', `vec2 tx_=vMapUv*vec2(3072.,2048.),dx_=dFdx(tx_),dy_=dFdy(tx_);float lod=max(0.,.5*log2(max(dot(dx_,dx_),dot(dy_,dy_))));vec4 lf=texture2D(map,vMapUv);lf.a*=1.+lod*.13;diffuseColor*=lf;
+lfA=lfV.x;lfT=smoothstep(.0,.05,lf.g-lf.r*.85);float hu=lfV.y-.5,tr=lfV.z-.5;diffuseColor.rgb*=vec3(1.+hu*.34+tr*.30,1.+hu*.12+tr*.10,1.-hu*.2-tr*.12)*(.92+hu*.22);diffuseColor.rgb*=mix(.7,1.12,lfA);`).replace('#include <lights_physical_pars_fragment>', through('1.7')).replace('#include <aomap_fragment>', 'reflectedLight.indirectDiffuse*=lfA*1.2;reflectedLight.indirectSpecular*=lfA*lfA;reflectedLight.directSpecular*=lfA*.8;')
+  }; m.customProgramCacheKey = () => 'leaves'; return m
+}
+export function woods(def) {
+  const wet = def.wet, B = (c, q = {}) => new T.MeshStandardMaterial({ map: X['bark.jpg'], normalMap: X['bark_n.jpg'], roughness: wet ? .7 : .95, color: c, fog: false, ...q }), bark = B(wet ? 0x857d72 : 0xf2ebdf), cane = new T.MeshStandardMaterial({ color: wet ? 0x515c26 : 0x5f6a2c, roughness: .55, envMapIntensity: .5, fog: false });
+  cane.onBeforeCompile = s => { s.vertexShader = 'varying vec2 cU;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\ncU=uv;'); s.fragmentShader = 'varying vec2 cU;\n' + s.fragmentShader.replace('#include <color_fragment>', 'float nd=abs(fract(cU.y*2.4)-.5)*2.;diffuseColor.rgb*=mix(1.,.45,smoothstep(.93,.97,nd))*mix(1.,1.35,smoothstep(.80,.92,nd)*(1.-smoothstep(.92,.94,nd)))*(.8+.2*sin(cU.y*3.+cU.x*9.));') };
+  return { bark, pine: B(wet ? 0x8a6450 : 0xd9a283), cane, stem: B(wet ? 0x77753f : 0xa9a266, { roughness: .6 }) }
+}
+
+/* The far slopes. Every kind of tree is photographed from two sides, once for its colour and once for the way each leaf faces, and stands turned to the eye */
+let shots = null; const FK = 'abcde', S = 512;
+export function shoot(R3) {
+  if (shots) return shots; const rt = () => new T.WebGLRenderTarget(S * 5, S * 2, { generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter, samples: 4, anisotropy: 4 }), A = rt(), N = rt(), keep = [R3.getRenderTarget(), R3.getClearAlpha(), R3.autoClear, R3.toneMapping], cc = R3.getClearColor(new T.Color()), q = [], sc = new T.Scene(), M = (leaf, nor, tm) => new T.ShaderMaterial({ side: T.DoubleSide, uniforms: { m: { value: tm } }, vertexShader: `${leaf ? 'attribute vec4 color;' : ''}varying vec2 u;varying vec3 n;varying float a;void main(){u=uv;n=mat3(viewMatrix)*mat3(modelMatrix)*normal;a=${leaf ? 'color.r' : '.7'};gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`, fragmentShader: `uniform sampler2D m;varying vec2 u;varying vec3 n;varying float a;void main(){vec4 c=texture2D(m,u);${leaf ? 'if(c.a<.4)discard;' : ''}gl_FragColor=vec4(${nor ? 'normalize(n)*.5+.5' : `c.rgb${leaf ? '' : '*vec3(.8,.75,.7)'}*(.25+.9*a)`},1.);}` });
+  const L = [M(1, 0, X['fol.webp']), M(1, 1, X['fol.webp'])], W = [M(0, 0, X['bark.jpg']), M(0, 1, X['bark.jpg'])]; R3.toneMapping = T.NoToneMapping; R3.autoClear = true;
+  [...FK].forEach((k, i) => { const g = new T.Group(), l = new T.Mesh(AS[`tree_${k}_l`], L[0]), d = new T.Mesh(AS[`tree_${k}_w`], W[0]); g.add(l, d); l.frustumCulled = d.frustumCulled = false; const b = new T.Box3().setFromObject(g), r = Math.max(-b.min.x, b.max.x, -b.min.z, b.max.z), z = Math.max(r * 2, b.max.y) * 1.03, cam = new T.OrthographicCamera(-z / 2, z / 2, z - .1, -.1, -50, 50); q.push(z); sc.add(g); for (let v = 0; v < 2; v++) { g.rotation.y = v * 1.9; g.updateMatrixWorld(true); [A, N].forEach((t, n) => { l.material = L[n]; d.material = W[n]; t.viewport.set(i * S, v * S, S, S); t.scissor.set(i * S, v * S, S, S); t.scissorTest = true; R3.setClearColor(0x000000, 0); R3.setRenderTarget(t); R3.render(sc, cam) }) } sc.remove(g) });
+  R3.setRenderTarget(keep[0]); R3.setClearColor(cc, keep[1]); R3.autoClear = keep[2]; R3.toneMapping = keep[3]; return shots = { t: A.texture, n: N.texture, q }
+}
+export function farMat(A, c1, c2, fly, D = 0) {
+  const m = new T.MeshStandardMaterial({ map: A.t, normalMap: A.n, alphaTest: .4, side: T.DoubleSide, roughness: .85, envMapIntensity: .8, fog: false }); m.customProgramCacheKey = () => 'far2' + (fly ? 1 : 0) + (D ? 1 : 0);
+  m.onBeforeCompile = s => {
+    Object.assign(s.uniforms, { f1: { value: c1 }, f2: { value: c2 }, qs: { value: A.q }, lD: { value: D } });
+    s.vertexShader = 'attribute vec4 ofs;attribute vec2 rn;uniform float qs[5],lD;varying float vK,vY;varying vec3 fX,fY,fZ;\n' + s.vertexShader.replace('#include <uv_vertex>', 'int kd=int(rn.y+.5);float fl_=fract(rn.x*7.3)>.5?1.:-1.;vMapUv=vec2(((uv.x-.5)*fl_*.985+.5+float(kd))/5.,(uv.y*.985+.007+step(.5,fract(rn.x*3.7)))/2.);vNormalMapUv=vMapUv;vK=ofs.w;vY=uv.y;').replace('#include <beginnormal_vertex>', `vec3 e_=cameraPosition-ofs.xyz-vec3(0.,5.,0.);vec3 Z_=normalize(vec3(e_.x,max(e_.y,0.)*${fly ? '.9' : '.25'},e_.z)),X_=normalize(cross(vec3(0.,1.,0.),Z_)),Y_=cross(Z_,X_);fX=mat3(viewMatrix)*X_*fl_;fY=mat3(viewMatrix)*Y_;fZ=mat3(viewMatrix)*Z_;vec3 objectNormal=Z_;`).replace('#include <begin_vertex>', `float sc=qs[kd]*(.62+ofs.w*.55);vec3 transformed=ofs.xyz+(X_*(uv.x-.5)+Y_*uv.y)*sc-vec3(0.,.8,0.);${D ? 'if(distance(ofs.xz,cameraPosition.xz)<=lD)transformed=vec3(0.,-900.,0.);' : ''}`);
+    s.fragmentShader = 'uniform vec3 f1,f2;varying float vK,vY;varying vec3 fX,fY,fZ;float lfA,lfT;\n' + s.fragmentShader.replace('#include <map_fragment>', 'vec2 tx_=vMapUv*vec2(2560.,1024.);float lod=max(0.,.5*log2(max(dot(dFdx(tx_),dFdx(tx_)),dot(dFdy(tx_),dFdy(tx_)))));vec4 tx=texture2D(map,vMapUv);tx.rgb/=max(tx.a,.04);diffuseColor.a*=tx.a*(1.+lod*.08);float lm=dot(tx.rgb,vec3(.3,.6,.1));vec3 pc=mix(f1,f2,vK);lfA=mix(.55,1.,vY);lfT=1.;diffuseColor.rgb=mix(tx.rgb*1.15,pc*(lm*9.5+.04),.62)*(.5+vY*.6);').replace('#include <normal_fragment_maps>', 'vec4 n4_=texture2D(normalMap,vNormalMapUv);vec3 nn_=n4_.xyz/max(n4_.a,.04)*2.-1.;normal=normalize(fX*nn_.x+fY*(nn_.y+.12)+fZ*abs(nn_.z));').replace('#include <lights_physical_pars_fragment>', through('1.1')).replace('#include <aomap_fragment>', 'reflectedLight.indirectDiffuse*=lfA;')
+  }; return m
+}
