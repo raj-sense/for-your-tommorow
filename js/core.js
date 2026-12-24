@@ -79,7 +79,7 @@ export const snd = {
   loadVoice() { fetch('./a/voice.json').then(r => r.json()).then(v => { this.V = v }).catch(() => { }) },
   vox(group, text, o = {}) {
     const c = this.ctx; if (!c || !this.V || this.voxOff) return 0; const L = this.V.i[group + '|' + (text[0] === '@' ? text : text.toLowerCase().replaceAll('’', '').replace(/[^a-z{}]+/g, ' ').trim())]; if (!L?.length) return 0; const id = L[(o.man ?? (Math.random() * L.length | 0)) % L.length]; if (!o.free) { this.cur?.stop?.(); this.cur = null }
-    const go = b => { this.B['v_' + id] = b; const s = this.play('v_' + id, { vary: 0, gain: 1, ref: 9, wet: .25, dull: .03, ...o }); if (!o.free) { this.cur = s; this.curT = c.currentTime + b.duration } }; const b = this.B['v_' + id]; if (b) { go(b); return b.duration } if (!this.V.c[id]) return 1.2; const q = atob(this.V.c[id]), u = new Uint8Array(q.length); for (let i = 0; i < q.length; i++) u[i] = q.charCodeAt(i); c.decodeAudioData(u.buffer).then(go).catch(() => { }); return q.length / 4000 },
+    const go = b => { this.B['v_' + id] = b; const s = this.play('v_' + id, { vary: 0, gain: 1, ref: 9, wet: .25, dull: .03, ...o }); if (!o.free) { this.cur = s; this.curT = c.currentTime + b.duration } }; const b = this.B['v_' + id]; if (b) { go(b); return b.duration } if (!this.V.c[id]) return 1.2; const q = atob(this.V.c[id]), u = new Uint8Array(q.length); for (let i = 0; i < q.length; i++) u[i] = q.charCodeAt(i); c.decodeAudioData(u.buffer).then(go).catch(() => { }); return q.length / 6000 },
   talking() { return this.ctx && this.ctx.currentTime < this.curT },
   quiet() { for (const k in this.loops) this.loop(k, false) }
 };
