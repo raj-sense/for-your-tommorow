@@ -7,6 +7,7 @@ export const CHAIN = {
   nungshigum: [['Lt-General Geoffry Scoones', 'IV Corps, Imphal'], ['Lt-Colonel “Lakri” Woods', 'Commanding 1/17th Dogras'], ['Major Sanford', 'B Squadron, 3rd Carabiniers. Killed on the ridge'], ['Squadron Sergeant-Major Craddock and Subedar Ranbir Singh', 'Took over when every officer was down']],
   ambulance: [['Major-General John Grover', '2nd British Division, opening the road'], ['Brigadier “Daddy” Warren', '161st Indian Brigade, Jotsoma'], ['Colonel Hugh Richards', 'Garrison Commander, waiting on the ridge']],
   bungalow: [['Lt-General Montagu Stopford', 'XXXIII Corps'], ['Major-General John Grover', '2nd British Division'], ['Lt-Colonel Robert McNaught', 'Commanding 2nd Dorsets'], ['Captain Clive Chettle', 'D Company, the assault on the tennis court'], ['Sergeant Gerry Waterhouse', '149th Regiment, Royal Armoured Corps. His tank came down on to the court']],
+  twenty: [['Lt-General Montagu Stopford', 'XXXIII Corps'], ['Major-General John Grover', '2nd British Division'], ['Lt-Colonel Robert McNaught', 'Commanding 2nd Dorsets'], ['Captain Clive Chettle', 'D Company, the assault on the tennis court'], ['Sergeants Given and Cook', 'Led the two platoons that followed the tank'], ['Sergeant Gerry Waterhouse', '149th Regiment, Royal Armoured Corps. It was his tank and his crew']],
   ningthoukhong: [['Lt-General Geoffry Scoones', 'IV Corps, Imphal'], ['Major-General “Punch” Cowan', '17th Indian Division'], ['Brigadier R. C. O. Hedley', '48th Indian Brigade']],
   karong: [['General William Slim', 'Fourteenth Army'], ['Lt-General Montagu Stopford', 'XXXIII Corps'], ['Major-General John Grover', '2nd British Division']],
   milestone: [['General William Slim', 'Fourteenth Army'], ['Lt-General Geoffry Scoones', 'IV Corps, coming north from Imphal'], ['Lt-General Montagu Stopford', 'XXXIII Corps, coming south from Kohima'], ['Major-General John Grover', '2nd British Division']]
@@ -20,6 +21,7 @@ export const ORDER = {
   nungshigum: 'Colonel Woods is sending two companies up two spurs. Major Sanford’s tanks climb with you.',
   ambulance: 'Brigadier Warren’s Punjabis have opened the road. Colonel Richards wants his wounded away before it shuts again.',
   bungalow: 'Colonel McNaught has one tank and one chance. Sergeant Waterhouse is bringing it down on to the court.',
+  twenty: 'Colonel McNaught wants the tank on the court and the bunkers blown in. Captain Chettle’s company goes in behind you.',
   ningthoukhong: 'Brigadier Hedley’s line is broken ahead of you. Hold here, and then take the ground back.',
   karong: 'General Grover wants the column at Imphal. Nothing is to stop on this road that can be pushed off it.',
   milestone: 'General Stopford’s men are coming south and General Scoones’s are coming north. There are three miles between them.'

@@ -24,6 +24,10 @@ export const NOTES = {
     { at: [-30, 8], t: 'Those who held it first', b: 'The first men on this ground were British and Gurkha troops from a reinforcement depot. After them came the Royal West Kents, the 1/1st Punjab, who lost 120 men in four days, and the Royal Berkshires.', s: WT },
     { at: [-9, 5], t: 'Twenty yards', b: 'Sergeant Waterhouse put his 75 mm gun into the bunkers from no more than 20 yards. Guns, bombs and infantry had been failing here for a month.', s: WT },
     { at: [21, 3], t: 'Three weeks of food', b: 'The Japanese set out with food for three weeks. They captured a rice store in Naga Village, but it was bombed. The supply columns that got through carried mostly ammunition.', s: WK }],
+  twenty: [
+    { at: [-47, 5.6], t: 'Ten seconds, then four', b: 'The Dorsets tried pushing charges with ten-second fuses into the bunkers. Some were thrown back out at them, so the fuses were cut to four seconds.', s: 'War History Online' },
+    { at: [-24, 5.2], t: 'Thirty-nine days', b: 'The 2nd Dorsets fought for this one patch of ground for thirty-nine days and lost seventy-five men killed. With the tank it was finished in about eighty minutes.', s: 'Aspects of History' },
+    { at: [-8, -9], t: 'On film', b: 'Army cameramen filmed the fighting here. In one shot a man with a revolver and a cigarette waits for a bunker to blow, glances at the camera, and walks off.', s: 'Imperial War Museums, Recapture of Kohima' }],
   ambulance: [
     { at: J.pt(35, 2.6), t: 'Carried down', b: 'On 18 April non-combatants carried 140 men off the ridge on stretchers. Those who could walk made their own way down the steep slope to the road.', s: KM },
     { at: J.pt(70, -2.8), t: 'Eleven o’clock', b: 'At about 11.00 shells landed among the men who had just got away, and many of the walking wounded were killed. Four tanks then knocked out the Japanese gun, and the evacuation went on.', s: KM },
@@ -46,11 +50,11 @@ export const FORCE = {
   tigers: ['Ten Hurricanes, flown by Indian pilots', 'Japanese infantry and transport moving on Imphal'],
   ambulance: ['Some 600 wounded to bring out, with the 1/1st Punjab and tanks holding the road', 'Snipers and guns of the 31st Division, still on the heights'], ningthoukhong: ['Two Gurkha battalions and a pair of two-pounders', 'About two companies, with five or six tanks'], karong: ['The armoured column of the 2nd Division, coming south', 'Rearguards covering the retreat'],
   jessami: ['About 280 men of the 1st Assam Regiment', 'The main thrust of the Japanese 138th Regiment'], water: ['A garrison of about 2,500, some 1,000 of them non-combatants', 'The 31st Division, 15,000 to 20,000 men'], court: ['A garrison of about 2,500, some 1,000 of them non-combatants', 'The 31st Division, 15,000 to 20,000 men'],
-  nungshigum: ['About 120,000 on the whole Imphal front', 'About 85,000 on the whole Imphal front'], bungalow: ['By the end, two divisions and two extra brigades', 'What was left of the 31st Division, short of food and shells'], milestone: ['IV Corps from the south, XXXIII Corps from the north', 'Rearguards of an army in retreat']
+  nungshigum: ['About 120,000 on the whole Imphal front', 'About 85,000 on the whole Imphal front'], twenty: ['One Lee tank, and two platoons of the 2nd Dorsets', 'What was left of the 58th Regiment, dug in under the bank'], bungalow: ['By the end, two divisions and two extra brigades', 'What was left of the 31st Division, short of food and shells'], milestone: ['IV Corps from the south, XXXIII Corps from the north', 'Rearguards of an army in retreat']
 };
 // The fallen from earlier fighting: x, z, kit
 export const FALLEN = {
   ningthoukhong: [[-9, -8, 'japan'], [6, 2, 'japan'], [15, -9, 'japan'], [2, 30, 'gurkha'], [-14, 34, 'gurkha']], jessami: [[4, -33, 'japan'], [-9, -31, 'japan'], [-2, -37, 'japan'], [13, -28, 'japan'], [27, -14, 'japan']], court: [[-7, 5, 'japan'], [-3, -7, 'japan'], [2, 9, 'japan'], [5, -3, 'japan'], [-9, -10, 'japan'], [-10, 11, 'assam'], [-1, 2, 'japan']],
-  nungshigum: [[cx(46) + 3, 46, 'dogra'], [cx(12) - 3, 12, 'japan'], [cx(-2) + 3, -2, 'japan'], [cx(-36), -36, 'japan']], bungalow: [[-8, -8, 'dorset'], [-2, 9, 'japan'], [5, -11, 'japan'], [16, 5, 'japan'], [22, -6, 'japan'], [-10, 9, 'dorset']],
+  nungshigum: [[cx(46) + 3, 46, 'dogra'], [cx(12) - 3, 12, 'japan'], [cx(-2) + 3, -2, 'japan'], [cx(-36), -36, 'japan']], twenty: [[-8, -11, 'dorset'], [-2, 10, 'japan'], [6, -12, 'japan'], [16, 5, 'japan'], [22, -6, 'japan'], [-22, 9, 'dorset']], bungalow: [[-8, -8, 'dorset'], [-2, 9, 'japan'], [5, -11, 'japan'], [16, 5, 'japan'], [22, -6, 'japan'], [-10, 9, 'dorset']],
   milestone: [[rd(48) - 5, 48, 'japan'], [rd(30) + 5.4, 30, 'japan'], [rd(4) - 5, 4, 'japan']], water: []
 };

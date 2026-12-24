@@ -4,7 +4,7 @@ A first-person shooter about the battles of Kohima and Imphal, 1944. It runs in 
 
 Play: https://raj-sense.github.io/for-your-tommorow/
 
-You play an Allied officer who gives orders to a platoon. There are ten chapters, on foot, at the wheel and in a Hurricane, and an endless battle on the Kohima ridge. The officers named in each chain of command are real. The one you play is invented. The history page in the game lists the sources and says what is made up.
+You play an Allied officer who gives orders to a platoon. There are eleven chapters, on foot, at the wheel, in a Lee tank and in a Hurricane, and an endless battle on the Kohima ridge. The officers named in each chain of command are real. The one you play is invented. The history page in the game lists the sources and says what is made up.
 
 Made for a laptop keyboard and trackpad, in a current version of Chrome, Edge or Safari.
 

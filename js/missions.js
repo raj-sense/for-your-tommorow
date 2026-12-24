@@ -7,6 +7,7 @@ import { drives } from './drives.js';
 import { plain } from './plain.js';
 import { tigers } from './tigers.js';
 import { standing } from './stand.js';
+import { twenty } from './lee.js';
 
 const greens = { grass: 0x4d5a2c, grass2: 0x6a6a38, mud: 0x6b5844, leaf: 0x3f5528, blade: 0x5d6d30, blade2: 0x8a8648, far: 0x33453f, bag: 0x958a70 };
 const night = { top: 0x0a1220, fog: 0x1a2532, glow: 0x5a6f8c, cloud: 0x2a3645, cover: .55, stars: .8, haze: 0x141e2c, mist: .016, shaft: .25, sun: [-.5, .62, -.4], sat: .5, sunC: 0xa9c4f2, sunI: 3.6, amb: 0x8fa3bd, ambI: 1.9, dens: .0115, lit: .4, env: 1.6, ex: 3.7 };
@@ -53,6 +54,7 @@ const veh = (w, n, x, z, ry, roll = 0) => { const y = w.H(x, z), o = w.add(AS[n]
 const D = drives({ greens, veh, ASSAM, DORSET, H1, EN });
 export const freeDrive = D.free;
 const TRENCH = { trenches: [[-18, -22, -18, 24, 2, .85], [-18, 0, -31, 0, 1.6, 1]], props: w => { w.bags(-16.2, -22, -16.2, 24, 1, 2); w.bags(-25, -5, -21, -5, 1, 3); w.add(stretcher(), -27, w.H(-27, 5), 5, .3); w.add(stretcher(), -27, w.H(-27, 8), 8, .3); w.add(AS.crate, -20.9, w.H(-20.9, 4), 4, .3, std('crate')) } }, DUSK = { top: 0x4f6474, fog: 0x9b9284, glow: 0xffb673, cloud: 0xb09c84, cover: .62, sun: [-.75, .3, .35], sunC: 0xffc88a, sunI: 4.6, amb: 0x8fa0ad, ambI: 1.05, dens: .0062, lit: .85, ex: 2.35, mist: .016, shaft: 1.6 };
+const MAY13 = { wet: true, rain: 1, storm: 1, sky: { top: 0x4b555a, fog: 0x747d7c, glow: 0x9aa2a0, cloud: 0x6d7475, cover: 1, sun: [-.4, .7, .3], sunC: 0xcfd8dc, sunI: 1.55, amb: 0xa3b0b5, ambI: 1.7, dens: .0115, lit: .75, env: 1.1, ex: 3.1, mist: .028, shaft: .1 } };
 export const MISSIONS = [
   {
     id: 'jessami', mates: 27, flank: c => hyp(c.x, c.z) > 15 && hyp(c.x, c.z + 21) > 6.5, title: 'Jessami', date: '31 March 1944, night', place: 'Naga Hills, east of Kohima', unit: '1st Battalion, The Assam Regiment', who: 'Lieutenant Arun Sen', kit: 'assam', names: ASSAM, lang: H1, start: [0, -19, 0], teaser: 'Hold the wire, then bring your men out through the dark.',
@@ -124,7 +126,7 @@ export const MISSIONS = [
     id: 'bungalow', mates: 27, wide: 9, title: 'The bungalow', date: '13 May 1944', place: 'Deputy Commissioner’s bungalow, Kohima', unit: '2nd Battalion, The Dorsetshire Regiment', who: 'Lieutenant Thomas Hale', kit: 'dorset', names: DORSET, lang: EN, start: [-38, 6, -1.57], teaser: 'A month later, a tank comes down the bank and on to the court.',
     brief: ['The siege is over, the battle is not. For weeks the 2nd Dorsets have fought for the bungalow, and the Japanese still hold bunkers dug into the bank under the tennis court. Guns, aircraft and infantry have all failed to shift them.', 'Sappers have cut a track up the back of the spur. This morning a single tank will slide down on to the court and fire its 75 into the bunkers from about twenty yards.', 'Go in behind it. When the bunkers are blind, take the terrace, clear the ruins and do not stop until you can see the road.'],
     after: ['The lead tank, Sergeant Waterhouse’s of 149th Regiment RAC, fired into bunkers no more than 20 yards away. Two platoons of Dorsets led by Sergeants Given and Cook cleared the terrace.', 'The ridge was in Allied hands by nightfall. On 31 May Lieutenant-General Sato, without food or ammunition for his men, began to pull the 31st Division out against orders.'],
-    def: kohima({ wet: true, rain: 1, storm: 1, sky: { top: 0x4b555a, fog: 0x747d7c, glow: 0x9aa2a0, cloud: 0x6d7475, cover: 1, sun: [-.4, .7, .3], sunC: 0xcfd8dc, sunI: 1.55, amb: 0xa3b0b5, ambI: 1.7, dens: .0115, lit: .75, env: 1.1, ex: 3.1, mist: .028, shaft: .1 }, trenches: [[-18, -22, -18, 24, 1.8, .7]], props: w => { w.bags(-16, 8, -16, 22, 1, 2); w.bags(-16, -22, -16, -7, 1, 2) } }),
+    def: kohima({ ...MAY13, trenches: [[-18, -22, -18, 24, 1.8, .7]], props: w => { w.bags(-16, 8, -16, 22, 1, 2); w.bags(-16, -22, -16, -7, 1, 2) } }),
     tank: [[-44, 1], [-30, 1], [-18, 1], [-9, 1], [-1, 0], [3, -1]], guns: 1,
     steps: g => { let A, B; const L = [[24, 0, 7]]; return [
       { obj: 'Follow the tank down on to the court', at: [-12, 1], cp: [-36, 6], start() { g.tank.limit = 3; g.order('Follow', 'all'); A = [g.bunker(8.4, -8, -1.57), g.bunker(8.4, 7, -1.57)]; B = [g.bunker(20.5, -12.5, -1.57), g.bunker(27, 12.5, -1.9), g.bunker(33.5, 1, -1.57)]; g.garrison([3, 12], 3, 4); g.garrison([4, -13], 3, 4); g.say(g.lead, 'Here she goes, sir. If she tips over we shall look proper fools.', 5) }, done: () => g.p.x > -21 },
@@ -135,6 +137,7 @@ export const MISSIONS = [
       { obj: 'Get to the edge above the road', at: [36, 0], cp: [24, 2], start() { }, done: () => hyp(g.p.x - 36, g.p.z) < 6 },
       { obj: 'The ridge is clear', at: [36, 0], start() { g.t = 0; g.say(g.lead, 'That’s the road, sir. That’s the Imphal road.', 7) }, done: () => g.t > 8 }] }
   },
+  twenty({ kohima, day: MAY13, DORSET, EN }),
   plain({ greens, veh, H1 }),
   D.R,
   {
@@ -152,6 +155,7 @@ export const MISSIONS = [
       { obj: 'The road is open', at: [road(-30), -30], start() { g.t = 0 }, done: () => g.t > 9 }] }
   }
 ];
+MISSIONS.forEach((m, i) => { m.no = i });
 // Circular runs of trench or wire: radius, from-angle, to-angle, pieces, width, depth
 function arc(r, a, b, n, w, d) { const o = []; for (let i = 0; i < n; i++) { const p = lerp(a, b, i / n), q = lerp(a, b, (i + 1) / n); o.push([Math.cos(p) * r, Math.sin(p) * r, Math.cos(q) * r, Math.sin(q) * r, w, d]) } return o }
 function segNear(x, z) { const dx = -58, dz = 80, t = clamp((x * dx + z * dz) / (dx * dx + dz * dz), 0, 1); return hyp(x - dx * t, z - dz * t) < 4 }
