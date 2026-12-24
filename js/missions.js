@@ -8,6 +8,7 @@ import { plain } from './plain.js';
 import { tigers } from './tigers.js';
 import { standing } from './stand.js';
 import { twenty } from './lee.js';
+import { sangshak } from './sangshak.js';
 
 const greens = { grass: 0x4d5a2c, grass2: 0x6a6a38, mud: 0x6b5844, leaf: 0x3f5528, blade: 0x5d6d30, blade2: 0x8a8648, far: 0x33453f, bag: 0x958a70 };
 const night = { top: 0x0a1220, fog: 0x1a2532, glow: 0x5a6f8c, cloud: 0x2a3645, cover: .55, stars: .8, haze: 0x141e2c, mist: .016, shaft: .25, sun: [-.5, .62, -.4], sat: .5, sunC: 0xa9c4f2, sunI: 3.6, amb: 0x8fa3bd, ambI: 1.9, dens: .0115, lit: .4, env: 1.6, ex: 3.7 };
@@ -56,6 +57,7 @@ export const freeDrive = D.free;
 const TRENCH = { trenches: [[-18, -22, -18, 24, 2, .85], [-18, 0, -31, 0, 1.6, 1]], props: w => { w.bags(-16.2, -22, -16.2, 24, 1, 2); w.bags(-25, -5, -21, -5, 1, 3); w.add(stretcher(), -27, w.H(-27, 5), 5, .3); w.add(stretcher(), -27, w.H(-27, 8), 8, .3); w.add(AS.crate, -20.9, w.H(-20.9, 4), 4, .3, std('crate')) } }, DUSK = { top: 0x4f6474, fog: 0x9b9284, glow: 0xffb673, cloud: 0xb09c84, cover: .62, sun: [-.75, .3, .35], sunC: 0xffc88a, sunI: 4.6, amb: 0x8fa0ad, ambI: 1.05, dens: .0062, lit: .85, ex: 2.35, mist: .016, shaft: 1.6 };
 const MAY13 = { wet: true, rain: 1, storm: 1, sky: { top: 0x4b555a, fog: 0x747d7c, glow: 0x9aa2a0, cloud: 0x6d7475, cover: 1, sun: [-.4, .7, .3], sunC: 0xcfd8dc, sunI: 1.55, amb: 0xa3b0b5, ambI: 1.7, dens: .0115, lit: .75, env: 1.1, ex: 3.1, mist: .028, shaft: .1 } };
 export const MISSIONS = [
+  sangshak({ greens, veh, H1 }),
   {
     id: 'jessami', mates: 27, flank: c => hyp(c.x, c.z) > 15 && hyp(c.x, c.z + 21) > 6.5, title: 'Jessami', date: '31 March 1944, night', place: 'Naga Hills, east of Kohima', unit: '1st Battalion, The Assam Regiment', who: 'Lieutenant Arun Sen', kit: 'assam', names: ASSAM, lang: H1, start: [0, -19, 0], teaser: 'Hold the wire, then bring your men out through the dark.',
     brief: ['The Japanese 31st Division is marching on Kohima. A young battalion raised from the hill peoples and plains of Assam stands on the track, about 280 men in trenches at Jessami. The first attack came on 28 March and they have not stopped since.', 'Your company was told to fight to the last man and last round. That order has been cancelled at Kohima, but the telephone is cut and the wireless is dead. Two messages dropped by light aircraft fell to the enemy.', 'Hold the perimeter tonight. If word gets through, get your men to the south-west track.'],

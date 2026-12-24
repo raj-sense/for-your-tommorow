@@ -1,5 +1,6 @@
 // The men who really gave the orders. Names, ranks and posts are from the sources on the history page.
 export const CHAIN = {
+  sangshak: [['Lt-General Geoffry Scoones', 'IV Corps, Imphal'], ['Brigadier Maxwell Hope-Thomson', 'Commanding 50th Indian Parachute Brigade'], ['Lt-Colonel Paul Hopkinson', '152nd Parachute Battalion, on the church side. Badly wounded there'], ['Major Roberts', 'A Company, 153rd (Gurkha) Parachute Battalion. His counter-attack restored the line'], ['Lieutenant Robin de la Haye', 'Brigade Defence Platoon. Killed going up to the church']],
   jessami: [['Major-General R. P. L. Ranking', '202 Line of Communication Area, Dimapur'], ['Colonel Hugh Richards', 'Garrison Commander, Kohima. His orders covered Jessami and Kharasom'], ['Lt-Colonel W. F. “Bruno” Brown', 'Commanding 1st Assam Regiment, here at Jessami'], ['Major J. E. Askew', 'Company commander at Jessami'], ['Captain “Jock” Young', 'A Company, alone at Kharasom']],
   tigers: [['Lt-General Geoffry Scoones', 'IV Corps, Imphal'], ['Squadron Leader Arjan Singh', 'Commanding No. 1 Squadron, Indian Air Force. He led this strike himself']],
   water: [['Lt-General Montagu Stopford', 'XXXIII Corps'], ['Colonel Hugh Richards', 'Garrison Commander, Kohima'], ['Brigadier “Daddy” Warren', '161st Indian Brigade, cut off two miles away at Jotsoma'], ['Lt-Colonel John Laverty', '4th Royal West Kents']],
@@ -14,6 +15,7 @@ export const CHAIN = {
 };
 // Orders as they came down, told and not quoted: [seconds into the chapter, text]
 export const ORDER = {
+  sangshak: 'Brigadier Hope-Thomson’s orders are to hold this hill for as long as there is a brigade to hold it.',
   jessami: 'Colonel Brown’s orders are to hold Jessami to the last man and the last round.',
   tigers: 'Squadron Leader Arjan Singh is leading. Ten Hurricanes are up, and it will be dark within the hour.',
   water: 'Colonel Richards has the whole garrison on a ration of water. Yours is one of tonight’s parties.',

@@ -2,8 +2,14 @@
 import { KARONG as K, JOTSOMA as J, BRIDGE as B } from './roads.js';
 const WD = 'Diary of a staff captain, 5th Brigade, Worcestershire Regiment website';
 const KM = 'Kohima Museum, York', WK = 'Battle of Kohima, Wikipedia', WT = 'Battle of the Tennis Court, Wikipedia', WI = 'Battle of Imphal, Wikipedia';
+const PD = 'ParaData, Airborne Assault Museum', WS = 'Battle of Shangshak, Wikipedia', HJ = 'Hermes Journal, Sangshak 80';
 const cx = z => 9 * Math.sin(z / 27), rd = z => 10 * Math.sin(z / 46);
 export const NOTES = {
+  sangshak: [
+    { at: [-29, 6], t: 'The officer’s map', b: 'By the morning of 23 March, 89 Japanese lay dead in front of the line. One was an officer carrying maps and orders that covered two whole divisions. Brigadier Hope-Thomson had copies taken through the enemy to Imphal.', s: PD + ' and ' + WS },
+    { at: [-9, -19], t: 'Half a bottle', b: 'The drinking water was outside the line and under fire. The ration was one bottle a man each day, then half a bottle by 25 March. Men set out their mess tins to catch the rain.', s: HJ + ' and ' + PD },
+    { at: [-1, -50], t: 'Lieutenant Cowell', b: 'In the dark on 25 March Alan Cowell cleared snipers out of this church with grenades, set light to the thatch and carried out a dying captain. He received the Military Cross, and Havildar Mohammed Ali the Military Medal.', s: PD },
+    { at: [16, 6], t: 'The doctor who offered to stay', b: 'Lieutenant-Colonel Davis of the field ambulance volunteered to remain with the men who could not be moved. The brigadier refused and sent men from every unit to help carry the wounded out.', s: PD }],
   jessami: [
     { at: [-4, -15], t: 'Voices in the dark', b: 'After nightfall Japanese and Indian National Army soldiers called to the trenches in English and Hindustani. They had captured papers and used the men’s own names. Nobody at Jessami is recorded as going over.', s: KM },
     { at: [6, 13], t: 'Burnt hands', b: 'The Brens fired so long that their barrels had to be wrenched off and changed while red hot. Men did it knowing it would burn them.', s: KM },
@@ -47,6 +53,7 @@ export const NOTES = {
 };
 // Strengths shown before each chapter: ours, theirs
 export const FORCE = {
+  sangshak: ['The 50th Indian Parachute Brigade, short of water, wire and grenades', 'The Japanese 58th Regiment, joined by fresh troops of the 60th'],
   tigers: ['Ten Hurricanes, flown by Indian pilots', 'Japanese infantry and transport moving on Imphal'],
   ambulance: ['Some 600 wounded to bring out, with the 1/1st Punjab and tanks holding the road', 'Snipers and guns of the 31st Division, still on the heights'], ningthoukhong: ['Two Gurkha battalions and a pair of two-pounders', 'About two companies, with five or six tanks'], karong: ['The armoured column of the 2nd Division, coming south', 'Rearguards covering the retreat'],
   jessami: ['About 280 men of the 1st Assam Regiment', 'The main thrust of the Japanese 138th Regiment'], water: ['A garrison of about 2,500, some 1,000 of them non-combatants', 'The 31st Division, 15,000 to 20,000 men'], court: ['A garrison of about 2,500, some 1,000 of them non-combatants', 'The 31st Division, 15,000 to 20,000 men'],
@@ -54,6 +61,7 @@ export const FORCE = {
 };
 // The fallen from earlier fighting: x, z, kit
 export const FALLEN = {
+  sangshak: [[-46, 18, 'japan'], [-49, 4, 'japan'], [-45, -9, 'japan'], [-52, 26, 'japan'], [-9, -31, 'gurkha'], [2, -33, 'gurkha'], [-12, -34, 'japan'], [7, -57, 'japan'], [-10, -60, 'japan']],
   ningthoukhong: [[-9, -8, 'japan'], [6, 2, 'japan'], [15, -9, 'japan'], [2, 30, 'gurkha'], [-14, 34, 'gurkha']], jessami: [[4, -33, 'japan'], [-9, -31, 'japan'], [-2, -37, 'japan'], [13, -28, 'japan'], [27, -14, 'japan']], court: [[-7, 5, 'japan'], [-3, -7, 'japan'], [2, 9, 'japan'], [5, -3, 'japan'], [-9, -10, 'japan'], [-10, 11, 'assam'], [-1, 2, 'japan']],
   nungshigum: [[cx(46) + 3, 46, 'dogra'], [cx(12) - 3, 12, 'japan'], [cx(-2) + 3, -2, 'japan'], [cx(-36), -36, 'japan']], twenty: [[-8, -11, 'dorset'], [-2, 10, 'japan'], [6, -12, 'japan'], [16, 5, 'japan'], [22, -6, 'japan'], [-22, 9, 'dorset']], bungalow: [[-8, -8, 'dorset'], [-2, 9, 'japan'], [5, -11, 'japan'], [16, 5, 'japan'], [22, -6, 'japan'], [-10, 9, 'dorset']],
   milestone: [[rd(48) - 5, 48, 'japan'], [rd(30) + 5.4, 30, 'japan'], [rd(4) - 5, 4, 'japan']], water: []

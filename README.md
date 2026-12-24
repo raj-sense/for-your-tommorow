@@ -4,7 +4,7 @@ A first-person shooter about the battles of Kohima and Imphal, 1944. It runs in 
 
 Play: https://raj-sense.github.io/for-your-tommorow/
 
-You play an Allied officer who gives orders to a platoon. There are eleven chapters, on foot, at the wheel, in a Lee tank and in a Hurricane, and an endless battle on the Kohima ridge. The officers named in each chain of command are real. The one you play is invented. The history page in the game lists the sources and says what is made up.
+You play an Allied officer who gives orders to a platoon. There are twelve chapters, on foot, at the wheel, in a Lee tank and in a Hurricane, and an endless battle on the Kohima ridge. The officers named in each chain of command are real. The one you play is invented. The history page in the game lists the sources and says what is made up.
 
 Made for a laptop keyboard and trackpad, in a current version of Chrome, Edge or Safari.
 
@@ -18,7 +18,7 @@ Then open http://localhost:8000. Everything the game needs is in this folder, so
 
 - Soldiers and their movement: adapted from Microsoft Rocketbox (MIT)
 - Ground and bark: ambientCG (CC0), Babylon.js asset library (CC BY 4.0)
-- Trees: EZ-Tree by Daniel Greenheck (MIT)
+- Shell-stripped trees: EZ-Tree by Daniel Greenheck (MIT). The living trees, uniforms, weapons and vehicles were made for the game
 - Rocks: Terrain3D demo project (MIT)
 - Sound: Free Firearm Sound Library (CC0), Restrained Freedom by sakkaku (CC BY 4.0), CC0 recordings from OpenGameArt
 - Spoken lines: computer voices made with Kokoro (Apache 2.0)
