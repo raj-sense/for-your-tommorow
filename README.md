@@ -22,6 +22,6 @@ Then open http://localhost:8000. Everything the game needs is in this folder, so
 - Rocks: Terrain3D demo project (MIT)
 - Sound: Free Firearm Sound Library (CC0), Restrained Freedom by sakkaku (CC BY 4.0), CC0 recordings from OpenGameArt
 - Spoken lines in battle and the opening briefing: computer voices made with [ElevenLabs](https://elevenlabs.io), free plan, so not for commercial use
-- The other briefings: computer voice made with Kokoro (Apache 2.0)
+- The other briefings: computer voice made with Qwen3-TTS, from a Kokoro voice (both Apache 2.0)
 - Rendering: three.js (MIT)
 - Lettering: Saira and Saira Extra Condensed (SIL Open Font License)
