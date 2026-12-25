@@ -1,6 +1,6 @@
 // Anonymous play counts: how far people get and where they stop. No names, no accounts, no addresses. Can be turned off in Settings.
 // Runs only on the public page. The numbers go to the maker's own collector and nowhere else.
-const URL_ = 'https://for-your-tomorrow-stats.netlify.app/play', on = () => (window.__count ?? /(^|\.)raj-sense\.github\.io$/.test(location.hostname)) && !window.__opt?.nocount && navigator.doNotTrack !== '1' && !navigator.globalPrivacyControl;
+const URL_ = 'https://for-your-tomorrow-stats.netlify.app/play', on = () => (window.__count ?? /(^|\.)(raj-sense\.github\.io|itch\.zone)$/.test(location.hostname)) && !window.__opt?.nocount && navigator.doNotTrack !== '1' && !navigator.globalPrivacyControl;
 const id = Array.from(crypto.getRandomValues(new Uint8Array(9)), b => (b % 36).toString(36)).join(''), t0 = performance.now(), sec = () => Math.round((performance.now() - t0) / 1000);
 const S = { v: 1, id, stage: 'loading', pct: 0, runs: [], briefs: 0, hid: 0 }; let run = null, last = '', f0 = 0, fps = [], game = () => null, isLive = () => false;
 const day = () => { try { const k = 'kohima44.seen', n = +(localStorage.getItem(k) || 0) + 1; localStorage.setItem(k, n); return n } catch { return 1 } };
