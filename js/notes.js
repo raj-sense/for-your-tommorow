@@ -4,7 +4,13 @@ const WD = 'Diary of a staff captain, 5th Brigade, Worcestershire Regiment websi
 const KM = 'Kohima Museum, York', WK = 'Battle of Kohima, Wikipedia', WT = 'Battle of the Tennis Court, Wikipedia', WI = 'Battle of Imphal, Wikipedia';
 const PD = 'ParaData, Airborne Assault Museum', WS = 'Battle of Shangshak, Wikipedia', HJ = 'Hermes Journal, Sangshak 80';
 const cx = z => 9 * Math.sin(z / 27), rd = z => 10 * Math.sin(z / 46);
+const LY = 'Letters of Eric Lambert, published by Robert Lyman', KE = 'Kohima Educational Trust, the Nagas in the Second World War';
 export const NOTES = {
+  pulebadze: [
+    { at: [-46.6, 79.4], t: 'Scouts without a uniform', b: 'Virialie of Khonoma raised a band of scouts from his own village. They worked across the Japvo and Pulebadze range, behind and among the Japanese, and brought back what they saw.', s: LY },
+    { at: [-52.6, 35.4], t: 'Out of breath', b: 'Lieutenant Sam Hornor of the Norfolks described the climb: heat, height and slopes that never ended. The Naga porters had the heavier loads, and could not make out why the soldiers were panting.', s: KM },
+    { at: [-20.6, 13.4], t: 'Off Jail Hill in the dark', b: 'On 6 April, as the ridge was being cut off, Nagas led 80 walking wounded and 100 non-combatants away from Jail Hill by paths the Japanese did not know.', s: KE },
+    { at: [44.6, 6], t: 'Pulled both ways', b: 'The Japanese held women and children hostage in some villages to make the men guide them. Some Nagas, A. Z. Phizo among them, backed the Japanese in the hope of independence. Most helped the Allies, and their villages were shelled and bombed by both.', s: KE + '. ' + LY }],
   sangshak: [
     { at: [-29, 6], t: 'The officer’s map', b: 'By the morning of 23 March, 89 Japanese lay dead in front of the line. One was an officer carrying maps and orders that covered two whole divisions. Brigadier Hope-Thomson had copies taken through the enemy to Imphal.', s: PD + ' and ' + WS },
     { at: [-9, -19], t: 'Half a bottle', b: 'The drinking water was outside the line and under fire. The ration was one bottle a man each day, then half a bottle by 25 March. Men set out their mess tins to catch the rain.', s: HJ + ' and ' + PD },
@@ -53,6 +59,7 @@ export const NOTES = {
 };
 // Strengths shown before each chapter: ours, theirs
 export const FORCE = {
+  pulebadze: ['Two men of the Norfolks and four scouts of Khonoma, ahead of a brigade', 'Patrols and bunkers of the 31st Division, facing the wrong way'],
   sangshak: ['The 50th Indian Parachute Brigade, short of water, wire and grenades', 'The Japanese 58th Regiment, joined by fresh troops of the 60th'],
   tigers: ['Ten Hurricanes, flown by Indian pilots', 'Japanese infantry and transport moving on Imphal'],
   ambulance: ['Some 600 wounded to bring out, with the 1/1st Punjab and tanks holding the road', 'Snipers and guns of the 31st Division, still on the heights'], ningthoukhong: ['Two Gurkha battalions and a pair of two-pounders', 'About two companies, with five or six tanks'], karong: ['The armoured column of the 2nd Division, coming south', 'Rearguards covering the retreat'],
@@ -61,6 +68,7 @@ export const FORCE = {
 };
 // The fallen from earlier fighting: x, z, kit
 export const FALLEN = {
+  pulebadze: [],
   sangshak: [[-46, 18, 'japan'], [-49, 4, 'japan'], [-45, -9, 'japan'], [-52, 26, 'japan'], [-9, -31, 'gurkha'], [2, -33, 'gurkha'], [-12, -34, 'japan'], [7, -57, 'japan'], [-10, -60, 'japan']],
   ningthoukhong: [[-9, -8, 'japan'], [6, 2, 'japan'], [15, -9, 'japan'], [2, 30, 'gurkha'], [-14, 34, 'gurkha']], jessami: [[4, -33, 'japan'], [-9, -31, 'japan'], [-2, -37, 'japan'], [13, -28, 'japan'], [27, -14, 'japan']], court: [[-7, 5, 'japan'], [-3, -7, 'japan'], [2, 9, 'japan'], [5, -3, 'japan'], [-9, -10, 'japan'], [-10, 11, 'assam'], [-1, 2, 'japan']],
   nungshigum: [[cx(46) + 3, 46, 'dogra'], [cx(12) - 3, 12, 'japan'], [cx(-2) + 3, -2, 'japan'], [cx(-36), -36, 'japan']], twenty: [[-8, -11, 'dorset'], [-2, 10, 'japan'], [6, -12, 'japan'], [16, 5, 'japan'], [22, -6, 'japan'], [-22, 9, 'dorset']], bungalow: [[-8, -8, 'dorset'], [-2, 9, 'japan'], [5, -11, 'japan'], [16, 5, 'japan'], [22, -6, 'japan'], [-10, 9, 'dorset']],

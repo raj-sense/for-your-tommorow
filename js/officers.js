@@ -1,5 +1,6 @@
 // The men who really gave the orders. Names, ranks and posts are from the sources on the history page.
 export const CHAIN = {
+  pulebadze: [['Lt-General Montagu Stopford', 'XXXIII Corps'], ['Major-General John Grover', '2nd British Division'], ['Brigadier Willie Goschen', 'Commanding 4th Brigade on the march round the mountain'], ['Lt-Colonel Robert Scott', 'Commanding 2nd Royal Norfolks'], ['Jemadar Ünilhu Angami', 'Naga Levies, from Khonoma. Raised 3,000 carriers for this march and found its guides. Military Cross']],
   sangshak: [['Lt-General Geoffry Scoones', 'IV Corps, Imphal'], ['Brigadier Maxwell Hope-Thomson', 'Commanding 50th Indian Parachute Brigade'], ['Lt-Colonel Paul Hopkinson', '152nd Parachute Battalion, on the church side. Badly wounded there'], ['Major Roberts', 'A Company, 153rd (Gurkha) Parachute Battalion. His counter-attack restored the line'], ['Lieutenant Robin de la Haye', 'Brigade Defence Platoon. Killed going up to the church']],
   jessami: [['Major-General R. P. L. Ranking', '202 Line of Communication Area, Dimapur'], ['Colonel Hugh Richards', 'Garrison Commander, Kohima. His orders covered Jessami and Kharasom'], ['Lt-Colonel W. F. “Bruno” Brown', 'Commanding 1st Assam Regiment, here at Jessami'], ['Major J. E. Askew', 'Company commander at Jessami'], ['Captain “Jock” Young', 'A Company, alone at Kharasom']],
   tigers: [['Lt-General Geoffry Scoones', 'IV Corps, Imphal'], ['Squadron Leader Arjan Singh', 'Commanding No. 1 Squadron, Indian Air Force. He led this strike himself']],
@@ -15,6 +16,7 @@ export const CHAIN = {
 };
 // Orders as they came down, told and not quoted: [seconds into the chapter, text]
 export const ORDER = {
+  pulebadze: 'Brigadier Goschen’s map is blank past this valley. Colonel Scott wants to know what is on it before his battalion gets there.',
   sangshak: 'Brigadier Hope-Thomson’s orders are to hold this hill for as long as there is a brigade to hold it.',
   jessami: 'Colonel Brown’s orders are to hold Jessami to the last man and the last round.',
   tigers: 'Squadron Leader Arjan Singh is leading. Ten Hurricanes are up, and it will be dark within the hour.',

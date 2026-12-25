@@ -9,6 +9,7 @@ import { tigers } from './tigers.js';
 import { standing } from './stand.js';
 import { twenty } from './lee.js';
 import { sangshak } from './sangshak.js';
+import { pulebadze } from './pulebadze.js';
 
 const greens = { grass: 0x4d5a2c, grass2: 0x6a6a38, mud: 0x6b5844, leaf: 0x3f5528, blade: 0x5d6d30, blade2: 0x8a8648, far: 0x33453f, bag: 0x958a70 };
 const night = { top: 0x0a1220, fog: 0x1a2532, glow: 0x5a6f8c, cloud: 0x2a3645, cover: .55, stars: .8, haze: 0x141e2c, mist: .016, shaft: .25, sun: [-.5, .62, -.4], sat: .5, sunC: 0xa9c4f2, sunI: 3.6, amb: 0x8fa3bd, ambI: 1.9, dens: .0115, lit: .4, env: 1.6, ex: 3.7 };
@@ -124,6 +125,7 @@ export const MISSIONS = [
       { obj: 'The summit is yours', at: c(-68), start() { g.t = 0; g.say(g.lead, '“Fateh, sahib!” Victory! Nungshigum is ours. You can see the airstrip.', 7) }, done: () => g.t > 7 }] }
   },
   D.A,
+  pulebadze({ greens }),
   {
     id: 'bungalow', mates: 27, wide: 9, title: 'The bungalow', date: '13 May 1944', place: 'Deputy Commissioner’s bungalow, Kohima', unit: '2nd Battalion, The Dorsetshire Regiment', who: 'Lieutenant Thomas Hale', kit: 'dorset', names: DORSET, lang: EN, start: [-38, 6, -1.57], teaser: 'A month later, a tank comes down the bank and on to the court.',
     brief: ['The siege is over, the battle is not. For weeks the 2nd Dorsets have fought for the bungalow, and the Japanese still hold bunkers dug into the bank under the tennis court. Guns, aircraft and infantry have all failed to shift them.', 'Sappers have cut a track up the back of the spur. This morning a single tank will slide down on to the court and fire its 75 into the bunkers from about twenty yards.', 'Go in behind it. When the bunkers are blind, take the terrace, clear the ruins and do not stop until you can see the road.'],
