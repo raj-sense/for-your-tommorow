@@ -44,7 +44,11 @@ export class Man {
       else if (this.kind === 'mg') { if (tg && hyp(tg.x - this.x, tg.z - this.z) < 46) { want = 0; crouch = 1 } else want = d < 14 ? 0 : this.speed }
       else if (this.kind === 'hold') { want = 0; crouch = this.t % 5 < 2 ? 1 : 0; if (this.goal && d > 1.2 && !tg) want = 2 }
       else if (a) { want = this.kind === 'rush' ? 5.3 : 4.4; stop = 1.1; if (Math.random() < dt * (this.officer ? .4 : .16)) this.voice(); if (tg && d < 1.75) this.melee(tg) }
-      else { if (this.halt > 0) { this.halt -= dt; crouch = 1; if (this.halt <= 0) this.bound = rand(1.6, 3.6) } else { want = this.speed; this.bound -= dt; if (this.bound <= 0 || this.sup > .8) this.halt = rand(1.6, 3.8) } if (d < 2 && !tg) want = 0 }
+      else { // riflemen: one lot fires while the other runs, from cover to cover, and some work round the side
+        this.halt -= dt; const far = d > 15;
+        if (this.hop) { const h = this.hop, k = hyp(h[0] - this.x, h[1] - this.z); this.ht -= dt; if (k < .8 || this.ht <= 0 || (this.sup > .85 && k > 5 && Math.random() < dt * 1.5)) { this.hop = null; this.halt = rand(1.8, 4.2) + (h[2] ? .8 : 0); this.wt = 0 } else { tx = h[0]; tz = h[1]; stop = .4; want = this.speed * 1.12 } }
+        else { crouch = this.halt > 0 && !(tg && (this.t + this.id * .7) % 3.2 < 1.7) ? 1 : 0; if (this.halt <= 0) { this.wt = (this.wt || 0) + dt; crouch = 1; if (g.movers() < Math.max(1, g.rifles * .45) || this.wt > 5) { this.hop = d > 2 ? this.next(tx, tz, d, far) : null; this.ht = 6; if (!this.hop) this.halt = 1.5 } } }
+      }
     }
     let dx = tx - this.x, dz = tz - this.z, d = hyp(dx, dz); if (this.team === 0 && !this.mate && g.bunkers.length && (this.gt = (this.gt ?? 4) - dt) <= 0) { this.gt = 7 + rand(4); const b = g.bunkers.find(b => b.live && b.sup > .5 && hyp(b.x - this.x, b.z - this.z) < 15); if (b && !this.busy) { const k = hyp(b.x + b.fx * 1.6 - this.x, b.z + b.fz * 1.6 - this.z), v = k / 1.15 * 1.02; g.grenade(this.x, this.y + 1.6, this.z, (b.x + b.fx * 1.6 - this.x) / k * v, 5.6 + (b.y - this.y) * .8, (b.z + b.fz * 1.6 - this.z) / k * v, 0, 1.7) } }
     if (this.stag > 0) { this.stag -= dt; want = 0; this.cool = Math.max(this.cool, .6) } if (d < stop) want = 0; if (want && d > .01) { dx /= d; dz /= d } else dx = dz = 0;
@@ -89,6 +93,14 @@ export class Man {
     const low = e === g.p ? e.low : e.p.cr > .5; let q = clamp(1.05 - d / (this.team ? 66 : 95), .04, 1) * (this.team ? (e === g.p ? .19 : .34) : bren ? .2 : .36) * (low ? .55 : 1) * (1 - this.sup * .6); if (e.cover?.()) q *= .55; if (this.team && bren) q *= .55; if (this.team) { q *= g.diff; if (e === g.p) q *= g.p.run ? .5 : g.p.car ? .6 : .8 } else if (this.focus === e) q *= 1.35; if (this.mate) q *= .42;
     if (Math.random() < q) { g.tracer(mx, my, mz, e.x, e.y + 1.1, e.z); if (e === g.p) g.hurtPlayer(rand(10, 17), this.x, this.z, 'rifle'); else e.hurt(this.team ? rand(28, 55) : bren ? rand(35, 60) : rand(65, 120), e.x - this.x, e.z - this.z) }
     else { const s = d * .05 + .5, x = e.x + rand(-s, s), z = e.z + rand(-s, s), y = e.y + rand(.3, 2); g.tracer(mx, my, mz, x, y, z); if (e === g.p) { g.near() } else e.sup = Math.min(1, (e.sup || 0) + (bren ? .35 : .22)); if (Math.random() < .5) g.w.dust(x, g.w.H(x, z), z, 2) }
+  }
+  /* Where to run next: a shell hole, a trunk or the far side of a wall, nearer the goal, that nobody else has taken */
+  next(gx, gz, d, far) {
+    const g = this.g, w = g.w, side = this.wing ??= Math.random() < .36 ? (Math.random() < .5 ? 1 : -1) : 0; let ax = (gx - this.x) / d, az = (gz - this.z) / d; if (side && far) { const k = Math.min(.95, d / 42), x = ax - az * side * k, z = az + ax * side * k, l = hyp(x, z); ax = x / l; az = z / l }
+    const T = this.tgt || g.p; let best = null, bs = -1e9; const tryAt = (x, z, q) => { const ex = x - this.x, ez = z - this.z, k = hyp(ex, ez); if (k < 3 || k > 13) return; const on = (ex * ax + ez * az) / k; if (on < .45) return; for (const m of g.enemies) if (m !== this && m.up && hyp((m.hop?.[0] ?? m.x) - x, (m.hop?.[1] ?? m.z) - z) < 1.7) return; const s = on * 5 + q - Math.abs(k - 8) * .3 + rand(1.5); if (s > bs) { bs = s; best = [x, z, 1] } };
+    for (const c of w.pits) if (Math.abs(c[0] - this.x) < 14 && Math.abs(c[1] - this.z) < 14) tryAt(c[0], c[1], 1.5 + c[3] * 2);
+    for (const b of w.boxes) if (b.r < 2.4 && Math.abs(b.x - this.x) < 14 && Math.abs(b.z - this.z) < 14) { const ex = b.x - T.x, ez = b.z - T.z, l = hyp(ex, ez) || 1; tryAt(b.x + ex / l * (b.r + .55), b.z + ez / l * (b.r + .55), 2) }
+    if (best) return best; const k = Math.min(d - 1, rand(5, 9)), a = rand(-.35, .35), c = Math.cos(a), s = Math.sin(a); return [this.x + (ax * c - az * s) * k, this.z + (az * c + ax * s) * k, 0]
   }
   cover() { for (const b of this.g.w.boxes) if (b.low && hyp(b.x - this.x, b.z - this.z) < 2.2) return true; return false }
 }
