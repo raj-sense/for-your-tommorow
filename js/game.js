@@ -224,7 +224,7 @@ export class Game {
     if (this.quietCheck(dt), !this.over) { const s = this.steps[this.step]; if (s?.done(dt)) this.next() }
     if (this.lines?.length) { const n = this.lines.length; for (const l of this.lines) l.l -= dt; this.lines = this.lines.filter(l => l.l > 0); if (this.lines.length !== n) this.drawLines() } if (this.hintT > 0 && (this.hintT -= dt) <= 0) $('hint').classList.remove('on'); if (this.toastT > 0 && (this.toastT -= dt) <= 0) $('toast').classList.remove('on')
   }
-  clearing() { const s = this.steps[this.step]; return /clear\(/.test(s.done.toString()) }
+  clearing() { const s = this.steps[this.step]; return !!s && /clear\(/.test(s.done.toString()) }
   quietCheck(dt) { // sentries notice by distance, facing, light and movement
     if (!this.M.quiet) return; let top = 0; for (const e of this.enemies) { if (!e.up || e.alert) continue; const p = this.p, dx = p.x - e.x, dz = p.z - e.z, d = hyp(dx, dz), f = (dx * Math.sin(e.yaw) + dz * Math.cos(e.yaw)) / (d || 1), v = hyp(p.vx, p.vz), R = (this.w.raining && this.w.rain ? .8 : 1) * (p.crouch ? 13 : 24) + v * (p.crouch ? 1.3 : 2.2); let s = 0; if (d < R && (f > .35 || d < 2.2 + (p.crouch ? 0 : v)) && this.w.sees(e.x, e.y + 1.55, e.z, p.x, p.y + (p.crouch ? .9 : 1.5), p.z)) s = (1.25 - d / R) * (p.crouch ? 1 : 1.9) * this.diff; this.seenMax = Math.max(this.seenMax || 0, e.see || 0); e.see = clamp((e.see || 0) + (s ? s * dt : -dt * .3), 0, 1); if (e.see >= 1) { e.alert = true; this.raise(e.x, e.z, 42); this.quiet = false } top = Math.max(top, e.see) } this.seen = top; $('see').style.opacity = top > .03 && this.quiet ? 1 : 0; $('seebar').style.width = top * 100 + '%'
   }
