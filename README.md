@@ -37,3 +37,13 @@ Then open http://localhost:8000. Everything the game needs is in this folder, so
 - The other briefings, and the lines in The hill men: computer voices made with Qwen3-TTS, from Kokoro voices (both Apache 2.0)
 - Rendering: three.js (MIT)
 - Lettering: Saira and Saira Extra Condensed (SIL Open Font License)
+
+## More free browser games by the same maker
+
+- [Cloud Kitchen Tycoon](https://raj-sense.github.io/cloud-kitchen-tycoon/): Raj ran a cloud kitchen in Kolkata from 2017 to 2020. Now you run one, in 16 Indian cities. Hire cooks, set prices and get through Durga Puja.
+- [Gully Rush](https://gully-rush-india.netlify.app/): Thirty tracks in four Indian cities, on a bike, in an auto or at the wheel of a bus. Send a friend your time to beat.
+- [Highway Rush](https://ring-rush-india.raj-chakraborti.chatgpt.site/): KR Puram to Silk Board in the monsoon, then Kolkata and Delhi. Race alone or with up to 12 players, or play the story.
+- [PG Tycoon](https://pg-tycoon.raj-chakraborti.chatgpt.site/): Run a paying-guest hostel in Tavarekere, Bengaluru. Fix the geyser, keep the residents happy and expand across six Indian cities.
+- [Pickle Game](https://play-pickle-game.netlify.app/): 3D pickleball by the real rules, on a tour of 12 cities from Bengaluru to New York. Play online with a friend and talk over the mic.
+
+All six on one page: https://raj-sense.github.io/for-your-tommorow/games.html
